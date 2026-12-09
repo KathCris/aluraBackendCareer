@@ -44,7 +44,6 @@ function breakInParagraphs (text) {
         return countWords(paragraph);
     })
 
-
     //Filter - como queremos remover os {}, então verificarmos paragraph porque {} é lido como false no JS
     //LEMBRE-SE: Map retorna array ao final do loop
     //Problema em fazer filter e map: ambos percorem o array inteiro antes de passar para o proximo, deixando menos otimizado, por isso usamos o flapMap.
