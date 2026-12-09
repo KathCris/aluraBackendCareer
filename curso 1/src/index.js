@@ -36,14 +36,23 @@ function textCleaner (word) {
 
 function breakInParagraphs (text) {
     const paragraphs = text.toLowerCase().split('\n');
-        
+    
+    //O flatMap 'achata' o array e seus itens, deixando mais otimizado percorrer tudo.
+    // exemplo: array base - [1, 2, [3, 4]] e com o flapmap ele transforma em [1, 2, 3, 4] para percorrer de forma mais performatica.
+    const count =  paragraphs.flatMap((paragraph) => {
+        if(!paragraph) return []; // como queremos remover os {} ao verificar todos os paragraph false (vazios) e returnar como [] faz com que o flapMap remova esse array vazio
+        return countWords(paragraph);
+    })
+
+
     //Filter - como queremos remover os {}, então verificarmos paragraph porque {} é lido como false no JS
     //LEMBRE-SE: Map retorna array ao final do loop
-    const count =  paragraphs
-    .filter((paragraph) => paragraph)
-    .map(paragraph => {
-       return countWords(paragraph);
-    })
+    //Problema em fazer filter e map: ambos percorem o array inteiro antes de passar para o proximo, deixando menos otimizado, por isso usamos o flapMap.
+    // const count =  paragraphs
+    //.filter((paragraph) => paragraph)
+    //.map(paragraph => {
+    //   return countWords(paragraph);
+    //})
     console.log("count: ", count);
 }
 
